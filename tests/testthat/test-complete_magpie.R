@@ -9,13 +9,13 @@ test_that("complete_magpie works", {
                                  NA, 0, 0, NA, NA, NA, NA, 6, 14),
                                dim = c(1L, 2L, 12L),
                                dimnames = list(x.y.country.cell = "5p75.53p25.NLD.14084",
-                                                year.month.day = c("y2000.april.20", "y2001.may.20"),
-                                                type.species.color = c("animal.bird.black", "animal.bird.brown",
-                                                                       "animal.bird.red", "animal.bird.white",
-                                                                       "animal.dog.black", "animal.dog.brown",
-                                                                       "animal.dog.red", "animal.dog.white",
-                                                                       "animal.rabbit.black", "animal.rabbit.brown",
-                                                                       "animal.rabbit.red", "animal.rabbit.white"))))
+                                               year.month.day = c("y2000.april.20", "y2001.may.20"),
+                                               type.species.color = c("animal.bird.black", "animal.bird.brown",
+                                                                      "animal.bird.red", "animal.bird.white",
+                                                                      "animal.dog.black", "animal.dog.brown",
+                                                                      "animal.dog.red", "animal.dog.white",
+                                                                      "animal.rabbit.black", "animal.rabbit.brown",
+                                                                      "animal.rabbit.red", "animal.rabbit.white"))))
   a2 <- a[1, c(1, 5), ]
   expect_identical(complete_magpie(a2), ref)
 
