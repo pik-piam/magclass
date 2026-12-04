@@ -19,6 +19,10 @@
 #' ifelse,magpie-method is.na,magpie-method is.nan,magpie-method
 #' is.infinite,magpie-method is.finite,magpie-method
 #' @docType class
+#' @usage
+#' as.magpie(x, ...)
+#'
+#' is.magpie(x)
 #' @param x An object that should be either tested or transformed as/to an
 #' MAgPIE-object.
 #' @param ... additional arguments supplied for the conversion to a MAgPIE

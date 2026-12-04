@@ -63,15 +63,15 @@ test_that("read/write does not affect content", {
 test_that("read supports older formats", {
   f1 <- system.file("extdata", "testdata", "oldformat1.m", package = "magclass")
   expect_silent(a <- read.magpie(f1))
-  ref1 <- new("magpie", .Data = structure(552.666381835938, .Dim = c(1L, 1L, 1L),
-                                          .Dimnames = list(i = "AFR", t = "y1995", scenario = "A2")))
+  ref1 <- new("magpie", .Data = structure(552.666381835938, dim = c(1L, 1L, 1L),
+                                          dimnames = list(i = "AFR", t = "y1995", scenario = "A2")))
   attr(ref1, "FileFormatVersion") <- 4
   expect_equal(a, ref1)
 
   f2 <- system.file("extdata", "testdata", "oldformat2.mz", package = "magclass")
   expect_silent(a2 <- read.magpie(f2))
-  ref2 <- new("magpie", .Data = structure(c(552.666381835938, 1280.63500976562), .Dim = c(2L, 1L, 1L),
-                                          .Dimnames = list(i.j = c("AFR.1", "AFR.2"),
+  ref2 <- new("magpie", .Data = structure(c(552.666381835938, 1280.63500976562), dim = c(2L, 1L, 1L),
+                                          dimnames = list(i.j = c("AFR.1", "AFR.2"),
                                                            t = "y1995", scenario = "A2")))
   attr(ref2, "FileFormatVersion") <- 4
   expect_equal(a2, ref2)

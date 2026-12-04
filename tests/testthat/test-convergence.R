@@ -13,8 +13,8 @@ test_that("convergence calculation works", {
   expect_error(convergence(p, p, direction = "unknown"), "Illegal direction")
   expect_error(convergence(p, p, type = "doesnotexist"), "does not exist")
   ref <- new("magpie", .Data = structure(c(553, 1281, 554, 349, 716, 293, 1, 2, 3),
-                                         .Dim = c(3L, 3L, 1L),
-                                         .Dimnames = list(i = c("AFR", "CPA", "EUR"),
+                                         dim = c(3L, 3L, 1L),
+                                         dimnames = list(i = c("AFR", "CPA", "EUR"),
                                                           t = c("y1995", "y2005", "y2015"), scenario = "A2")))
   p0 <- p[1:3, 1:3, 1]
   expect_identical(round(convergence(p0, 1:3, type = "linear")), ref)

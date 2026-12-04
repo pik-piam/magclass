@@ -24,12 +24,12 @@ test_that("data.frame conversion works", {
   expect_silent(a3r <- as.data.frame(a, rev = 3, raw = TRUE))
 
   ea2 <- structure(list(x = c(5.75, -6.25), y = c(53.25, 53.25),
-                        country = structure(c(1L, 1L), .Label = c("NLD", "BEL", "LUX"), class = "factor"),
+                        country = structure(c(1L, 1L), levels = c("NLD", "BEL", "LUX"), class = "factor"),
                         cell = c(14084L, 14113L), year = c(2000L, 2000L),
-                        month = structure(c(1L, 1L), .Label = c("april", "may", "june", "august"), class = "factor"),
-                        day = c(20L, 20L), type = structure(c(1L, 1L), .Label = "animal", class = "factor"),
-                        species = structure(c(1L, 1L), .Label = c("rabbit", "bird", "dog"), class = "factor"),
-                        color = structure(c(1L, 1L), .Label = c("black", "white", "red", "brown"), class = "factor"),
+                        month = structure(c(1L, 1L), levels = c("april", "may", "june", "august"), class = "factor"),
+                        day = c(20L, 20L), type = structure(c(1L, 1L), levels = "animal", class = "factor"),
+                        species = structure(c(1L, 1L), levels = c("rabbit", "bird", "dog"), class = "factor"),
+                        color = structure(c(1L, 1L), levels = c("black", "white", "red", "brown"), class = "factor"),
                         .value = c(0, 0)), dimtype = c(".spat1", ".spat2", ".spat3", ".spat4", ".temp1", ".temp2",
                                                        ".temp3", ".data1", ".data2", ".data3", ".value"),
                    row.names = 1:2, class = "data.frame")
