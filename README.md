@@ -71,3 +71,9 @@ A BibTeX entry for LaTeX users is
   note = {Version: 7.7.0},
 }
 ```
+
+<!-- end of generated readme -->
+
+## Funding
+
+Funded by the [Deutsche Forschungsgemeinschaft (DFG, German Research Foundation)](https://www.dfg.de/en) – Project number 528702387 (PREMUS).
