@@ -1,22 +1,30 @@
 CHANGES:
-- This brings the CRAN version up-to-date with recent developments in the package. This fixes an issues that arises in the newest devel version which already leads to problems in downstream packages, in particular the madrat package.
+- This brings the CRAN version up-to-date with recent developments in the package and also fixes deprecation notes raised in the CRAN checks.
 
 ## Test environments
-* local R installation, R 4.5.1
-* rhub linux using R devel
+* local R installation, R 4.3.2, R 4.6.1, R devel
 * win-builder
 
 ## R CMD check results
 
 ### Local
 
-── R CMD check results 
-Duration: 3m 10.6s
+The note below is acceptable, as this is the result of rate limiting on the r-universe service. I checked the package availability manually.
 
-0 errors ✔ | 0 warnings ✔ | 0 notes ✔
+── R CMD check results ───────────────────────────────────────────── magclass 7.7.1 ────
+Duration: 1m 24.2s
 
-## revdep check results
+❯ checking CRAN incoming feasibility ... [5s/11s] NOTE
+  
+  Suggests or Enhances not in mainstream repositories:
+    lpjmlkit, quitte
+  Availability using Additional_repositories specification:
+    lpjmlkit   yes   https://pik-piam.r-universe.dev
+    quitte     yes   https://pik-piam.r-universe.dev
+  
+  Found the following (possibly) invalid URLs:
+    URL: https://pik-piam.r-universe.dev/builds
+      From: README.md
+      Status: 403
+      Message: Forbidden
 
-All CRAN reverse dependency checks were successful (using revdepcheck).
-
-Reviewed reverse dependencies for other repositories manually. All are covered by regular builds on r-universe / GH Action, which are successful.
