@@ -432,7 +432,7 @@ setMethod("[<-", # nolint: cyclocomp_linter.
       if (is.factor(j)) {
         j <- as.character(j)
       }
-      if (is.numeric(j) & any(j > dim(x)[2])) {
+      if (is.numeric(j) && any(j > dim(x)[2])) {
         j <- paste("y", j, sep = "")
       } else if (is.null(j)) {
         j <- seq_len(dim(x)[2])

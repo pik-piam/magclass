@@ -7,9 +7,9 @@ test_that("dimSums works", {
               .Data = structure(c(0, 0, 1, 1, 6, 4, 7, 5, 6, 4, 7, 5, 0, 0, 0, 0),
                                 dim = c(2L, 2L, 4L),
                                 dimnames = list(x.y.country.cell = c("5p75.53p25.NLD.14084", "6p25.53p25.NLD.14113"),
-                                                 year.month.day = c("y2000.april.20", "y2000.may.20"),
-                                                 type.color = c("animal.black", "animal.white",
-                                                                "animal.red", "animal.brown"))))
+                                                year.month.day = c("y2000.april.20", "y2000.may.20"),
+                                                type.color = c("animal.black", "animal.white",
+                                                               "animal.red", "animal.brown"))))
   expect_identical(dimSums(a[1:2, 1:2, ], dim = "species"), ref1)
   expect_identical(dimSums(a[1:2, 1:2, ], dim = 3.2), ref1)
 
@@ -17,9 +17,9 @@ test_that("dimSums works", {
               .Data = structure(c(9397, 7653, 3475, 3345, 1900),
                                 dim = c(1L, 1L, 5L),
                                 dimnames = list(d1 = NULL, d2 = NULL,
-                                                 type.species.color = c("animal.rabbit.black", "animal.rabbit.white",
-                                                                        "animal.bird.black", "animal.bird.red",
-                                                                        "animal.dog.brown"))))
+                                                type.species.color = c("animal.rabbit.black", "animal.rabbit.white",
+                                                                       "animal.bird.black", "animal.bird.red",
+                                                                       "animal.dog.brown"))))
   expect_identical(dimSums(a, dim = 1:2), ref2)
   expect_error(dimSums(1), "Input is not a MAgPIE object")
   expect_error(dimSums(a, dim = 4), "Invalid dimension")
@@ -30,15 +30,15 @@ test_that("dimSums works", {
   ref4 <- new("magpie",
               .Data = structure(c(12, 15), dim = c(1L, 2L, 1L),
                                 dimnames = list(x.y.country.cell = "5p75.53p25.NLD.14084",
-                                                 year.month.day = c("y2000.april.20", "y2000.may.20"),
-                                                 type = "animal")))
+                                                year.month.day = c("y2000.april.20", "y2000.may.20"),
+                                                type = "animal")))
   expect_identical(dimSums(ax, dim = c(3.2, 3.3)), ref4)
 
   ref5 <- new("magpie",
               .Data = structure(c(0, 13, 1, 13), dim = c(1L, 1L, 4L),
                                 dimnames = list(d1 = NULL, d2 = NULL,
-                                                 type.species.color = c("animal.rabbit.black", "animal.rabbit.white",
-                                                                        "animal.bird.black", "animal.bird.white"))))
+                                                type.species.color = c("animal.rabbit.black", "animal.rabbit.white",
+                                                                       "animal.bird.black", "animal.bird.white"))))
   expect_identical(dimSums(ax, dim = 1:2), ref5)
 
   ref3 <- new("magpie", .Data = structure(25770, dim = c(1L, 1L, 1L),

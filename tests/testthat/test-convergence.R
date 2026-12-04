@@ -15,7 +15,7 @@ test_that("convergence calculation works", {
   ref <- new("magpie", .Data = structure(c(553, 1281, 554, 349, 716, 293, 1, 2, 3),
                                          dim = c(3L, 3L, 1L),
                                          dimnames = list(i = c("AFR", "CPA", "EUR"),
-                                                          t = c("y1995", "y2005", "y2015"), scenario = "A2")))
+                                                         t = c("y1995", "y2005", "y2015"), scenario = "A2")))
   p0 <- p[1:3, 1:3, 1]
   expect_identical(round(convergence(p0, 1:3, type = "linear")), ref)
   ref[, , ] <- c(553, 1281, 554, 345, 709, 290, 1, 2, 3)

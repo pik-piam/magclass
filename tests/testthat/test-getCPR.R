@@ -13,7 +13,7 @@ test_that("getCPR works", {
 
   ref3 <- structure(c(1L, 0L, 1L, 0L, 0L, 1L, 0L, 0L, 1L, 0L, 0L, 1L), dim = 4:3,
                     dimnames = list(c("black", "brown", "red", "white"),
-                                     c("bird", "dog", "rabbit")), class = "table")
+                                    c("bird", "dog", "rabbit")), class = "table")
   expect_identical(getCPR(a, dim = c("color", "species")), ref3)
   expect_error(getCPR(a, dim = c("country", "color")), "Selected subdimensions must belong to the same main dimension")
   expect_error(getCPR(42), "Cannot extract cpr information")

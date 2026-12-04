@@ -72,7 +72,7 @@ test_that("read supports older formats", {
   expect_silent(a2 <- read.magpie(f2))
   ref2 <- new("magpie", .Data = structure(c(552.666381835938, 1280.63500976562), dim = c(2L, 1L, 1L),
                                           dimnames = list(i.j = c("AFR.1", "AFR.2"),
-                                                           t = "y1995", scenario = "A2")))
+                                                          t = "y1995", scenario = "A2")))
   attr(ref2, "FileFormatVersion") <- 4
   expect_equal(a2, ref2)
 })

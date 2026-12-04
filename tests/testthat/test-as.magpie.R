@@ -10,14 +10,14 @@ test_that("conversions do not affect content", {
 
   empty <- new("magpie", .Data = structure(logical(0), dim = c(0L, 1L, 1L),
                                            dimnames = list(region = NULL, year = NULL,
-                                                            data = NULL)))
+                                                           data = NULL)))
   expect_identical(as.magpie(data.frame()), empty)
   df <- data.frame(x = 1:3, y = 4:6, row.names = c("a", "b", "c"))
   expect_identical(as.magpie(df), as.magpie(as.matrix(df)))
 
   ref <- new("magpie", .Data = structure(TRUE, dim = c(1L, 1L, 1L),
                                          dimnames = structure(list("GLO", NULL, "1.a"),
-                                                               names = c("fake", NA, NA))))
+                                                              names = c("fake", NA, NA))))
   expect_identical(as.magpie(data.frame(a = TRUE)), ref)
   skip_if_not_installed("quitte")
   expect_equivalent(as.magpie(quitte::as.quitte(mag)), mag)
@@ -39,7 +39,7 @@ test_that("special cases work", {
                    .Data = structure(c("ble", "blo"),
                                      dim = c(1L, 1L, 2L),
                                      dimnames = list(region = "GLO", year = NULL,
-                                                      from = c("bla", "blub"))))
+                                                     from = c("bla", "blub"))))
   expect_identical(as.magpie(bla), blaExpect)
   expect_identical(as.magpie(bla2), blaExpect)
 
@@ -60,7 +60,7 @@ test_that("error detection works", {
 
   ref <- new("magpie", .Data = structure(c(1, 1, 1, 1), dim = c(2L, 1L, 2L),
                                          dimnames = structure(list(c("ABC", "DEF"), NULL, c("GHI", "JKL")),
-                                                               names = c("fake", NA, NA))))
+                                                              names = c("fake", NA, NA))))
   expect_identical(m, ref)
 
   skip_if_not_installed("quitte")
