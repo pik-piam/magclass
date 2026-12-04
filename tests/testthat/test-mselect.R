@@ -13,8 +13,8 @@ test_that("mselect works", {
   expect_silent(mselect(a, species = "rabbit", country = "BEL") <- 99) # nolint: object_name_linter.
   expect_true(all(a["BEL", , "rabbit"] == 99))
   a0 <- setItems(setItems(a[, 1, 1], dim = 2, NULL), dim = 3, NULL)
-  ref <- new("magpie", .Data = structure(10, .Dim = c(1L, 1L, 1L),
-                                         .Dimnames = list(x.y.country.cell = "6p25.49p75.LUX.14106",
+  ref <- new("magpie", .Data = structure(10, dim = c(1L, 1L, 1L),
+                                         dimnames = list(x.y.country.cell = "6p25.49p75.LUX.14106",
                                                           d2 = NULL, d3 = NULL)))
   expect_silent(a0sel <- mselect(a0, country = "LUX"))
   attr(a0sel, ".internal.selfref") <- NULL # nolint: object_name_linter.

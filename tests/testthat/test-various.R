@@ -36,8 +36,8 @@ test_that("magpiesort works", {
 
 test_that("(un)wrap works", {
   x <- as.magpie(array(1:6, c(3, 2), list(c("bla", "blub", "ble"), c("up", "down"))))
-  ref <- structure(1:6, .Dim = c(1L, 1L, 3L, 2L),
-                   .Dimnames = list("GLO", NULL, c("bla", "blub", "ble"), c("up", "down")))
+  ref <- structure(1:6, dim = c(1L, 1L, 3L, 2L),
+                   dimnames = list("GLO", NULL, c("bla", "blub", "ble"), c("up", "down")))
   expect_identical(unwrap(x), ref)
   expect_warning(unwrap(x, sep = ":"), "not supported anymore")
   expect_error(unwrap(1), "not a MAgPIE object")
@@ -54,9 +54,9 @@ test_that("(un)wrap works", {
   expect_error(wrap(p0, map = list(1:4)), "non-existing dimension")
   expect_error(wrap(p0, map = list(1)), "miss some dimensions")
   ref <- new("magpie", .Data = structure(c(AFR.y1995. = 553, CPA.y1995. = 1281),
-                                         .Dim = 2L, .Dimnames = list(i.t.d3 = c("AFR.y1995.", "CPA.y1995."))))
+                                         dim = 2L, dimnames = list(i.t.d3 = c("AFR.y1995.", "CPA.y1995."))))
   expect_identical(wrap(round(p0[1:2, 1, 1]), map = list(1:3)), ref)
-  expect_identical(wrap(p0[1:2, 1, NULL]), new("magpie", .Data = structure(numeric(0), .Dim = 0L)))
+  expect_identical(wrap(p0[1:2, 1, NULL]), new("magpie", .Data = structure(numeric(0), dim = 0L)))
 })
 
 test_that("head and tail work", {
@@ -95,8 +95,8 @@ test_that("getRegionList works", {
 })
 
 test_that("rounding works", {
-  ref <- new("magpie", .Data = structure(c(552.67, 1280.64), .Dim = c(2L, 1L, 1L),
-                                         .Dimnames = list(i = c("AFR", "CPA"), t = "y1995", scenario = "A2")))
+  ref <- new("magpie", .Data = structure(c(552.67, 1280.64), dim = c(2L, 1L, 1L),
+                                         dimnames = list(i = c("AFR", "CPA"), t = "y1995", scenario = "A2")))
   expect_identical(round(p[1:2, 1, 1], 2), ref)
 })
 

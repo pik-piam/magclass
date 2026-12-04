@@ -34,6 +34,11 @@
 \alias{is.infinite,magpie-method}
 \alias{is.finite,magpie-method}
 \title{Class "magpie" ~~~}
+\usage{
+as.magpie(x, ...)
+
+is.magpie(x)
+}
 \arguments{
 \item{x}{An object that should be either tested or transformed as/to an
 MAgPIE-object.}

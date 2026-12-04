@@ -4,14 +4,14 @@ p <- maxample("pop")
 test_that("where works", {
   expect_warning(where(p > 10, plot = TRUE), "Argument plot is deprecated")
   expect_warning(where(p), "function is made to analyse logical statements")
-  ref <- list(true = list(individual = structure(c("CPA", "CPA", "y1995", "y1995", "A2", "B1"), .Dim = 2:3,
-                                                 .Dimnames = list(c("CPA", "CPA"), c("i", "t", "scenario"))),
+  ref <- list(true = list(individual = structure(c("CPA", "CPA", "y1995", "y1995", "A2", "B1"), dim = 2:3,
+                                                 dimnames = list(c("CPA", "CPA"), c("i", "t", "scenario"))),
                           regions = "CPA", years = "y1995", data = c("A2", "B1")),
-              false = list(individual = structure(c("AFR", "AFR", "y1995", "y1995", "A2", "B1"), .Dim = 2:3,
-                                                  .Dimnames = list(c("AFR", "AFR"), c("i", "t", "scenario"))),
+              false = list(individual = structure(c("AFR", "AFR", "y1995", "y1995", "A2", "B1"), dim = 2:3,
+                                                  dimnames = list(c("AFR", "AFR"), c("i", "t", "scenario"))),
                            regions = "AFR",  years = "y1995", data = c("A2", "B1")),
-              na = list(individual = structure(character(0), .Dim = c(0L, 3L),
-                                               .Dimnames = list(NULL, c("i", "t", "scenario"))),
+              na = list(individual = structure(character(0), dim = c(0L, 3L),
+                                               dimnames = list(NULL, c("i", "t", "scenario"))),
                         regions = character(0), years = character(0), data = character(0)),
               summary = c(`TRUE` = 2, `FALSE` = 2, `NA` = 0, other = 0))
 
