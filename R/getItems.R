@@ -57,7 +57,13 @@ getItems <- function(x, dim = NULL, split = FALSE, full = FALSE) { # nolint: cyc
       }
       return(out)
     }
-    tmp <- tstrsplit(dimnames(x)[[dim]], ".", fixed = TRUE, names = TRUE)
+    items <- dimnames(x)[[dim]]
+    nonNa <- !is.na(items)
+    if (any(nonNa)) {
+      # Append a trailing dot so strsplit inside tstrsplit preserves empty items and trailing empty subdimensions
+      items[nonNa] <- paste0(items[nonNa], ".")
+    }
+    tmp <- tstrsplit(items, ".", fixed = TRUE, names = TRUE)
     if (!isTRUE(full)) tmp <- lapply(tmp, unique)
     if (hasSets(x)) {
       tmp2 <- strsplit(getSets(x, fulldim = FALSE)[dim], ".", fixed = TRUE)[[1]]
