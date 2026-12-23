@@ -15,6 +15,27 @@ test_that("getItems works for missing dimnames", {
   expect_identical(getItems(x, 3, split = TRUE)[[1]], NULL)
 })
 
+test_that("getItems with split = TRUE preserves empty items", {
+  x <- new.magpie(c("A", ""), fill = 10)
+  expect_identical(getItems(x)$region, c("A", ""))
+  expect_identical(getItems(x, split = TRUE)[[1]]$region, c("A", ""))
+  expect_identical(getItems(x, dim = 1, split = TRUE, full = TRUE)$region, c("A", ""))
+
+  xEmpty <- new.magpie(c("", ""), fill = 10)
+  expect_identical(getItems(xEmpty, dim = 1, split = TRUE), list(region = ""))
+  expect_identical(getItems(xEmpty, dim = 1, split = TRUE, full = TRUE), list(region = c("", "")))
+
+  xTrailing <- new.magpie(c("A.1", "A."), fill = 10)
+  expect_identical(getItems(xTrailing, dim = 1, split = TRUE), list(region = "A", region1 = c("1", "")))
+  expect_identical(getItems(xTrailing, dim = 1.2), c("1", ""))
+
+  xAllTrailing <- new.magpie(c("A.", "B."), fill = 10)
+  expect_identical(getItems(xAllTrailing, dim = 1, split = TRUE), list(region = c("A", "B"), region1 = ""))
+
+  xNa <- new.magpie(c("A", NA_character_), fill = 10)
+  expect_identical(getItems(xNa, dim = 1, split = TRUE), list(region = c("A", NA_character_)))
+})
+
 pop <- maxample("pop")
 
 test_that("getItems replacement works in case of incorrect set names", {
